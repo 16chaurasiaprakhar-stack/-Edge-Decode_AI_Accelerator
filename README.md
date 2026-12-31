@@ -354,7 +354,7 @@ Cross-checked against [`docs/verification_status.md`](docs/verification_status.m
 4. **Behavioral SRAM in ASIC synthesis:** `sram_buffer.sv` maps cleanly to Artix-7 BRAMs in Vivado, but expands to `167,936` flip-flops in Sky130 Yosys without OpenRAM hard macros.
 
 ### Future Work Roadmap
-
+ 
 - [ ] **FPGA Board Integration (`.xdc` + P&R + Bitstream):** Add a board-specific `.xdc` constraints file, integrate `rtl/attention_axis_wrapper.sv` into an AXI-Lite/DMA SoC block design, run full Vivado place-and-route, and verify on physical hardware. Pipeline the `RAMB36E1 -> m_new_neginf_r_reg` path if targeting `100 MHz`.
 - [ ] **OpenRAM Sky130 SRAM Macros:** Replace behavioral `sram_buffer.sv` arrays with generated `1R1W` hard macros (banking wide `BANK_S` and `BANK_OACC` memories) to dramatically cut Sky130 area, power, and routing congestion.
 - [ ] **Buffered Sky130 Timing Closure:** Run OpenSTA with CTS/high-fanout buffering and parasitic extraction after macro placement to obtain a valid post-route ASIC timing sign-off.
