@@ -2,7 +2,7 @@
 
 # EdgeDecode 
 
-**An integer-only, tiled online-Softmax attention accelerator in SystemVerilog — cutting LLM off-chip DRAM traffic by up to 7.76x.**
+**An integer-only, tiled online-Softmax attention accelerator in SystemVerilog — cutting LLM off-chip DRAM traffic by up to 7.764x.**
 
 ![INT8 Integer-Only](https://img.shields.io/badge/Datapath-INT8%20Integer--Only-1f6feb)
 ![Systolic Array](https://img.shields.io/badge/Compute-8%C3%978%20Output--Stationary%20Systolic-238636)
