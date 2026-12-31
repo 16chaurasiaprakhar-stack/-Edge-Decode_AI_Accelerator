@@ -1,6 +1,6 @@
 <div align="center">
 
-# EdgeDecode
+# EdgeDecode 
 
 **An integer-only, tiled online-Softmax attention accelerator in SystemVerilog — cutting LLM off-chip DRAM traffic by up to 7.76x.**
 
