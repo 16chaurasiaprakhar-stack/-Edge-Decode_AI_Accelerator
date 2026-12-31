@@ -1,4 +1,4 @@
-# EdgeDecode — Complete Study Guide (From Scratch to End)
+# EdgeDecode — Complete Study Guide (From Scratch to End) 
 
 > **File note:** This standalone guide (`COMPLETE_STUDY.md`) is separate from [`README.md`](README.md) so it does not overwrite or overlap it. It consolidates the entire project—theory, math, hardware design, **every problem encountered and how it was solved**, exact commands to run and simulate, how to take it to a real FPGA board, the Linux/Sky130 ASIC status, and an honest ledger of what is verified versus still open.
 >
