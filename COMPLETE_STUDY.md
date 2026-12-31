@@ -1,7 +1,7 @@
 # EdgeDecode — Complete Study Guide (From Scratch to End) 
 
 > **File note:** This standalone guide (`COMPLETE_STUDY.md`) is separate from [`README.md`](README.md) so it does not overwrite or overlap it. It consolidates the entire project—theory, math, hardware design, **every problem encountered and how it was solved**, exact commands to run and simulate, how to take it to a real FPGA board, the Linux/Sky130 ASIC status, and an honest ledger of what is verified versus still open.
->
+> 
 > **Important honesty banner (current snapshot):**
 > - **Functional verification:** Verified in simulation (`pytest` `55/55`, `iverilog 12.0` native SV + `20/20` random seeds, `cocotb 2.1.0` `6/6` on Icarus, `sv2v` Verilog equivalence `0` mismatches).
 > - **FPGA status:** **Out-of-context (OOC) synthesis only** in Vivado 2025.2 (`xc7a100tcsg324-1`). Timing closes at **50 MHz (`20.0 ns`, `WNS = +3.697 ns`, `TNS = 0.000 ns`, OOC only)**; **100 MHz (`10.0 ns`) is NOT met (`WNS = -6.303 ns`, `1,193` failing endpoints)**. **No full place-and-route, no bitstream, and no physical FPGA board run exist yet.**
