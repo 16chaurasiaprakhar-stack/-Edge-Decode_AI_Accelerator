@@ -42,7 +42,7 @@ When a Transformer or LLM runs on an edge chip, **moving numbers in and out of e
 - **Fused Tiled Online Softmax:** Streams small `K, V` tiles (`B_c = 8`) from DRAM against on-chip `Q` blocks (`B_r = 1` decode, `B_r = 64` prefill) using the Milakov–Gimelshein / FlashAttention recurrence (running max `m`, rescale factor `alpha`, running sum `l_acc`, unnormalized `O_acc`, and one final division). Intermediate `S` and `P` matrices **never leave on-chip SRAM**.
 - **Strictly Integer-Only Datapath (`0` floats):** Stores `Q, K, V, O` in signed `INT8`, accumulates `QK^T` in `INT32`, folds $1/\sqrt{d_k}$ into a 31-bit dyadic multiplier (`M = M0 * 2^-n`, 6-bit shift), represents logits in `Q26.5` (`NEG_INF_INT32 = 0xC0000000`), uses a self-contained `256 × 16-bit` `UQ1.15` `exp_lut` ROM (`delta ∈ [-7.96875, 0]`), accumulates unnormalized outputs in signed **`INT40`**, and finishes with a 56-step restoring integer divider (`round_div_int64`).
 - **Shared `8×8` Output-Stationary Systolic Core & Ping-Pong SRAM:** Runs both attention heads sequentially (`H = 2`, `d_model = 64`, `d_k = 32`) on 64 unified `9×9` signed/unsigned MAC PEs (`MODE_QKT`, plus 2-pass byte-sliced `MODE_PV_LO` / `MODE_PV_HI`). Double-buffered `1R1W` SRAM banks (`20,992 B` packed `INT40`, `512 B` LUT — well inside a `64 KB` budget) overlap compute with 64-bit DMA refills.
-
+ 
 ### Headline Results at `T = 1024` (vs. Naive FP16)
 
 | Workload (`D=64, H=2, d_k=32`) | Off-Chip DRAM Reduction | Energy Reduction (45 nm Ref.) | Arithmetic Intensity |
