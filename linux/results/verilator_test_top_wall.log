@@ -1,0 +1,67 @@
+rm -f <scratch>/results_test_top.xml
+mkdir -p <scratch>/sim_build_test_top
+<tools>/bin/verilator -cc --exe -Mdir <scratch>/sim_build_test_top --top-module attention_top --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,<python-site-packages>/cocotb/libs -L<python-site-packages>/cocotb/libs -lcocotbvpi_verilator" --Wall -Wno-DECLFILENAME --assert <EdgeDecode>/rtl/pkg_params.sv <EdgeDecode>/rtl/mac_unit.sv <EdgeDecode>/rtl/pe.sv <EdgeDecode>/rtl/systolic_array.sv <EdgeDecode>/rtl/sram_buffer.sv <EdgeDecode>/rtl/requant.sv <EdgeDecode>/rtl/softmax_unit.sv <EdgeDecode>/rtl/tile_controller.sv <EdgeDecode>/rtl/attention_top.sv <python-site-packages>/cocotb/share/lib/verilator/verilator.cpp
+%Warning-WIDTHTRUNC: <EdgeDecode>/rtl/tile_controller.sv:128:29: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's SHIFTR generates 7 bits.
+                                                                                 : ... note: In instance 'attention_top.u_ctrl'
+  128 |     assign n_sub_comb       = (br_eff_comb + 7'd7) >> 3;
+      |                             ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.052
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: <EdgeDecode>/rtl/tile_controller.sv:215:43: Operator ASSIGNDLY expects 5 bits on the Assign RHS, but Assign RHS's SHIFTR generates 11 bits.
+                                                                                 : ... note: In instance 'attention_top.u_ctrl'
+  215 |                         n_q_blocks        <= (cfg_seq_len_q + 11'd63) >> 6;
+      |                                           ^~
+%Warning-WIDTHTRUNC: <EdgeDecode>/rtl/tile_controller.sv:216:43: Operator ASSIGNDLY expects 8 bits on the Assign RHS, but Assign RHS's SHIFTR generates 11 bits.
+                                                                                 : ... note: In instance 'attention_top.u_ctrl'
+  216 |                         n_kv_tiles        <= (cfg_seq_len_kv + 11'd7) >> 3;
+      |                                           ^~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/softmax_unit.sv:5:22: Parameter is not used: 'EXP_LUT_HEX'
+                                                                             : ... note: In instance 'attention_top.u_softmax'
+    5 |     parameter string EXP_LUT_HEX = "model/vectors/exp_lut.hex"
+      |                      ^~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.052
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:10:20: Parameter is not used: 'D_MODEL'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   10 |     localparam int D_MODEL           = N_HEADS * HEAD_DIM;
+      |                    ^~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:11:20: Parameter is not used: 'K_SLICES'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   11 |     localparam int K_SLICES          = HEAD_DIM / ARRAY_SIZE;   
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:12:20: Parameter is not used: 'SRAM_BYTES'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   12 |     localparam int SRAM_BYTES        = 65536;
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:21:20: Parameter is not used: 'EXP_LUT_ENTRIES'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   21 |     localparam int EXP_LUT_ENTRIES   = 256;
+      |                    ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:23:20: Parameter is not used: 'EXP_IN_FRAC'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   23 |     localparam int EXP_IN_FRAC       = 5;    
+      |                    ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:26:41: Parameter is not used: 'EXP_ONE_UQ15'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   26 |     localparam logic [EXP_OUT_BITS-1:0] EXP_ONE_UQ15 = 16'h8000;
+      |                                         ^~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:31:20: Parameter is not used: 'INT8_MIN'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   31 |     localparam int INT8_MIN          = -128;
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:32:20: Parameter is not used: 'INT8_MAX'
+                                                                            : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   32 |     localparam int INT8_MAX          = 127;
+      |                    ^~~~~~~~
+%Warning-UNOPTFLAT: <EdgeDecode>/rtl/requant.sv:77:43: Signal unoptimizable: Circular combinational logic: 'attention_top.u_requant.gen_lane[0].biased_8'
+   77 |             logic signed [DATA_WIDTH-1:0] biased_8;
+      |                                           ^~~~~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.052
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    <EdgeDecode>/rtl/requant.sv:77:43:      Example path: attention_top.u_requant.gen_lane[0].biased_8
+                    <EdgeDecode>/rtl/requant.sv:98:13:      Example path: ALWAYS
+                    <EdgeDecode>/rtl/requant.sv:76:43:      Example path: attention_top.u_requant.gen_lane[0].biased_64
+                    <EdgeDecode>/rtl/requant.sv:96:29:      Example path: ASSIGNW
+                    <EdgeDecode>/rtl/requant.sv:77:43:      Example path: attention_top.u_requant.gen_lane[0].biased_8
+%Error: Exiting due to 13 warning(s)
+make: *** [<python-site-packages>/cocotb_tools/makefiles/simulators/Makefile.verilator:65: <scratch>/sim_build_test_top/Vtop.mk] Error 1

@@ -1,0 +1,10 @@
+--- decode_step ---
+PASS: <scratch>/sv2v_out/decode_step_rtl_out.hex == model/vectors/decode_step/golden_out.hex (32 x 8b signed, 0 mismatches)
+PASS: <scratch>/sv2v_out/decode_step_rtl_m.hex == model/vectors/decode_step/golden_m_int32.hex (1 x 32b signed, 0 mismatches)
+PASS: <scratch>/sv2v_out/decode_step_rtl_l.hex == model/vectors/decode_step/golden_l_acc_int32.hex (1 x 32b signed, 0 mismatches)
+PASS: <scratch>/sv2v_out/decode_step_rtl_ofp.hex == model/vectors/decode_step/golden_o_fp_int32.hex (32 x 32b signed, 0 mismatches)
+--- prefill_causal ---
+PASS: <scratch>/sv2v_out/prefill_causal_rtl_out.hex == model/vectors/prefill_causal/golden_out.hex (512 x 8b signed, 0 mismatches)
+PASS: <scratch>/sv2v_out/prefill_causal_rtl_m.hex == model/vectors/prefill_causal/golden_m_int32.hex (16 x 32b signed, 0 mismatches)
+PASS: <scratch>/sv2v_out/prefill_causal_rtl_l.hex == model/vectors/prefill_causal/golden_l_acc_int32.hex (16 x 32b signed, 0 mismatches)
+PASS: <scratch>/sv2v_out/prefill_causal_rtl_ofp.hex == model/vectors/prefill_causal/golden_o_fp_int32.hex (512 x 32b signed, 0 mismatches)

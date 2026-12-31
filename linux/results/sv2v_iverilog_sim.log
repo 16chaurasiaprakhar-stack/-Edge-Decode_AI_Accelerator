@@ -1,0 +1,12 @@
+PASS_CASE decode_step                cycles=3298 bp=1 errs=0
+PASS_CASE prefill_causal             cycles=33030 bp=1 errs=0
+PASS_CASE corner_zeros               cycles=1964 bp=0 errs=0
+PASS_CASE corner_minmax              cycles=16612 bp=1 errs=0
+PASS_CASE corner_extreme_scores      cycles=17166 bp=1 errs=0
+PASS_CASE corner_masked_row          cycles=6359 bp=0 errs=0
+PASS_CASE corner_back_to_back_tiles  cycles=23993 bp=1 errs=0
+PASS_CASE multi_head_h2              cycles=18626 bp=1 errs=0
+PASS_CASE multi_head_h2_rev          cycles=18626 bp=1 errs=0
+PASS_CASE decode_post_h2             cycles=3294 bp=1 errs=0
+ALL tb_attention_top_sv CASES PASSED (0 mismatches, 0 X/Z)
+tb/sv/tb_attention_top_sv.sv:447: $finish called at 1429975 (1s)

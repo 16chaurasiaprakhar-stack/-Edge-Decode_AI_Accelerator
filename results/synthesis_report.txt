@@ -1,0 +1,121 @@
+EdgeDecode Out-of-Context (OOC) Synthesis Report (Post-Bugfix Verified, 2026-12-31)
+================================================================================
+Tool           : Xilinx Vivado v.2025.2 (win64, Build 6299465)
+Top Module     : attention_top (rtl/pkg_params.sv + 8 rtl/*.sv modules)
+                 (rtl/attention_axis_wrapper.sv is simulation-verified only)
+Target Device  : xc7a100tcsg324-1 (Artix-7, Speed Grade -1)
+Synthesis Mode : synth_design -top attention_top -part xc7a100tcsg324-1 -mode out_of_context
+Clock Targets  : 10.000 ns (100.000 MHz) and 20.000 ns (50.000 MHz)
+
+1. Synthesis Status & DRC Summary
+--------------------------------------------------------------------------------
+- Elaboration / Synthesis Errors            : 0
+- Critical Warnings                         : 0
+- OOC Timing Warnings                       : 1 ([Timing 38-242] HD.CLK_SRC unset in OOC)
+- Inferred Latches (Register as Latch)      : 0 (0.00%)
+- Combinational Loops                       : 0
+- Combinational Latch Loops                 : 0
+- Unconstrained Internal Endpoints          : 0
+- Missing Clocks / Constant Clocks          : 0 / 0
+
+2. Resource Utilization (xc7a100tcsg324-1, Post-Bugfix Netlist, 2026-12-31)
+--------------------------------------------------------------------------------
+Site Type                Used       Available   Util%
+------------------------------------------------------
+Slice LUTs               21,203     63,400      33.44%
+  LUT as Logic           21,203     63,400      33.44%
+  LUT as Memory          0          19,000       0.00%
+Slice Registers          17,034    126,800      13.43%
+  Register as Flip Flop  17,034    126,800      13.43%
+    FDCE (async clear)   16,988     ---         ---
+    FDPE (async preset)      46     ---         ---
+  Register as Latch           0    126,800       0.00%
+F7 / F8 Muxes            677 / 128  31,700/15,850  2.14% / 0.81%
+CARRY4                   2,389      15,850      15.07%
+Block RAM Tile            21.5         135      15.93%
+  RAMB36E1                  21         135      15.56%
+  RAMB18E1                   1         270       0.37%
+DSPs (DSP48E1)              50         240      20.83%
+Unique Control Sets        150      15,850       0.95%
+
+3. Static Timing Summary (Slow/Fast Multi-Corner; out-of-context synthesis only, no place and route, no board run)
+--------------------------------------------------------------------------------
+3A. 10.000 ns / 100.000 MHz Target:
+- Timing Status                 : 10 ns target not met, WNS -6.644 ns, 1,204 failing endpoints
+- Worst Negative Slack (WNS)    : -6.644 ns (Setup, 1,204 failing endpoints / 53,937 total)
+- Total Negative Slack (TNS)    : -1358.625 ns
+- Worst Hold Slack (WHS)        : +0.006 ns (0 failing endpoints)
+- Total Hold Slack (THS)        :  0.000 ns
+- Worst Pulse Width Slack (WPWS): +4.500 ns (0 failing endpoints / 17,094 total)
+- Estimated Max Frequency (Fmax): estimated Fmax 60.08 MHz (out-of-context synthesis, Vivado 2025.2, xc7a100tcsg324-1; not a closed timing result) (1000 / (10.000 + 6.644) = 1000 / 16.644 ns)
+
+3B. 20.000 ns / 50.000 MHz Target:
+- Timing Status                 : timing closes at 50 MHz (20 ns, WNS +3.356 ns, TNS 0.000 ns, out-of-context synthesis only)
+- Worst Negative Slack (WNS)    : +3.356 ns (Setup, 0 failing endpoints / 53,937 total)
+- Total Negative Slack (TNS)    :  0.000 ns
+- Worst Hold Slack (WHS)        : +0.006 ns (0 failing endpoints)
+- Total Hold Slack (THS)        :  0.000 ns
+- Worst Pulse Width Slack (WPWS): +9.500 ns (0 failing endpoints / 17,094 total)
+- Estimated Max Frequency (Fmax): estimated Fmax 60.08 MHz (out-of-context synthesis, Vivado 2025.2, xc7a100tcsg324-1; not a closed timing result) (1000 / (20.000 - 3.356) = 1000 / 16.644 ns)
+
+Current Worst Setup Critical Path (Post-Bugfix):
+- Path        : RAMB36E1 (gen_pp_sram[0].u_bank_s) -> softmax_unit m_new_neginf_r_reg, 25 levels, 16.354 ns
+- Source      : gen_pp_sram[0].u_bank_s/mem_reg_1/CLKARDCLK (RAMB36E1)
+- Destination : u_softmax/m_new_neginf_r_reg/D (FDCE)
+- Data Delay  : 16.354 ns (logic 6.923 ns [42.333%], route 9.431 ns [57.667%])
+- Logic Levels: 25 (CARRY4=12, LUT4=3, LUT5=6, LUT6=4)
+
+4. Timing Progression Comparison (attention_top, xc7a100tcsg324-1; OOC synthesis only)
+--------------------------------------------------------------------------------
+- Baseline (pre-pipeline)       : 10.0 ns WNS = -12.649 ns (TNS -5265.563 ns),
+                                  25.0 ns WNS =  +2.351 ns, est. Fmax 44.15 MHz
+                                  (21,561 LUTs, 16,514 FFs, 0 Latches; 40 levels)
+- After requant 2-stage         : 10.0 ns WNS = -10.350 ns (TNS -2566.885 ns),
+                                  est. Fmax 49.14 MHz
+                                  (21,333 LUTs, 16,820 FFs, 0 Latches; 38 levels)
+- After softmax/ctrl pipeline   : 10 ns target not met, WNS -6.303 ns, 1,193 failing endpoints (TNS -1056.617 ns);
+                                  timing closes at 50 MHz (20 ns, WNS +3.697 ns, TNS 0.000 ns, out-of-context synthesis only);
+                                  estimated Fmax 61.34 MHz (out-of-context synthesis, Vivado 2025.2, xc7a100tcsg324-1; not a closed timing result)
+                                  (21,078 LUTs, 17,087 FFs, 17,041 FDCE, 21.5 BRAMs, 50 DSPs, 0 Latches; 24 levels;
+                                  worst path u_softmax/m_new_neginf_r_reg/D 16.263 ns, WHS +0.256 ns;
+                                  power 0.434 W @ 100 MHz, 0.259 W @ 50 MHz)
+- Post-bugfix (2026-12-31)      : 10 ns target not met, WNS -6.644 ns, 1,204 failing endpoints (TNS -1358.625 ns);
+                                  timing closes at 50 MHz (20 ns, WNS +3.356 ns, TNS 0.000 ns, out-of-context synthesis only);
+                                  estimated Fmax 60.08 MHz (21,203 LUTs, 17,034 FFs, 16,988 FDCE, 21.5 BRAMs, 50 DSPs, 0 Latches; 25 levels;
+                                  added lat_seq_len_kv/lat_causal latching, dma_rd_ready tail guard, seq-len clamp, removed dead INT8_MIN/INT8_MAX & EXP_LUT_HEX)
+
+5. Vectorless Power Summary (Post-Bugfix OOC Netlist, Typical, 25 C)
+--------------------------------------------------------------------------------
+- @ 100 MHz (10.0 ns): Total 0.425 W (Dynamic 0.339 W, Static 0.086 W)
+- @  50 MHz (20.0 ns): Total 0.255 W (Dynamic 0.170 W, Static 0.085 W)
+
+6. Toolchain Scope & Live Cross-OS Verification (2026-12-31)
+--------------------------------------------------------------------------------
+- Executed Live (Windows Host, 2026-12-31): Vivado 2025.2 (xvlog -sv, synth_design -mode OOC),
+                                            Icarus Verilog 12.0 (iverilog -g2012 -Wall, vvp),
+                                            cocotb 2.1.0 (icarus runner, 6/6 PASS), Python 3.13 / pytest (55/55).
+- Executed Live (Linux Host, 2026-12-31)  : 9/9 RTL SHA256 match confirmed; pytest 55/55,
+                                            run_phase4.py PASS, tb_axis_wrapper_sv 2/2 PASS,
+                                            cocotb 6/6 PASS (Icarus 14.0 & Verilator 5.052;
+                                            INT8_MIN/INT8_MAX C++ collision GONE, 0 WIDTHTRUNC,
+                                            0 UNOPTFLAT, 27 unused warnings under --Wall),
+                                            sv2v equivalence 10/10 TB / 28/28 hex (0 mismatches),
+                                            Yosys 0.64+26 Sky130 (Section 7).
+- Still Open                              : OpenSTA Sky130 (N — pre-layout unbuffered fanout) and
+                                            OpenLane Sky130 (N — P&R, CTS, post-route STA, DRC/LVS).
+
+7. Sky130 synthesis (Yosys — Post-Bugfix Linux Run, 2026-12-31)
+--------------------------------------------------------------------------------
+Flow  : Yosys 0.64+26 on sv2v-converted netlist (-flatten -noabc, abc -fast,
+        sky130_fd_sc_hd__tt_025C_1v80.lib)
+- Total cells                       : 764,597 (all sky130_fd_sc_hd__*; 0 $mem cells)
+- Chip area                         : 8,397,343.72 um2 (8397343.718411)
+- sky130_fd_sc_hd__edfxtp_1 FFs     : 167,936
+- Sequential area                   : 5,507,998.86 um2 (65.59%)
+- Inferred latches                  : 0 (from proc pass & post-synth grep)
+- Run time                          : 308.92s wall (302.60s Yosys internal; peak 2150.03 MB / 3908.18 MB OS RSS)
+- Check problems reported           : 99
+- Notes: Memory (sram_buffer.sv) mapped to flip-flops; no SRAM macro. No Sky130 timing
+  claim — OpenSTA 3.1.0 ran on this unbuffered pre-layout netlist (N: WNS -70,080.45 ns,
+  TNS -48,903,344.00 ns, single inverter _0608326_/Y = 69,223.969 ns, hold +0.081 ns MET).
+  Buffered timing is future work.

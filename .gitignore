@@ -1,0 +1,41 @@
+# Secrets / local environment files
+.env
+.env.*
+*.key
+*.pem
+*.secret
+
+# OS / editor / Python / test artifacts
+*.swp
+*.zip
+*.lib
+*.gch
+__pycache__/
+*.pyc
+.pytest_cache/
+results.xml
+
+# Simulator / Vivado / build / waveform outputs
+.Xil/
+dfx_runtime.txt
+tb/sim_build/
+tb/sim_build_cocotb/
+tb/results.xml
+demo/out/
+xsim.dir/
+*.pb
+*.vcd
+*.vvp
+
+# Large generated ASIC/EDA outputs (keep attention_top_sv2v.v tracked!)
+linux/yosys/*.v
+!linux/yosys/attention_top_sv2v.v
+linux/yosys/attention_top_sky130.v
+linux/yosys/yosys.log
+linux/yosys/run_yosys.out
+linux/yosys/*.png
+linux/results/yosys.log
+linux/results/run_yosys.out
+linux/sta/*.rpt
+linux/sta/*.log
+linux/sta/sta_wrapper.out

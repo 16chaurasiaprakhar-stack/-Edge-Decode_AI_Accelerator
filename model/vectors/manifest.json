@@ -1,0 +1,990 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "head_dim": 32,
+  "quant_spec": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "acc_bits": 32,
+    "q_min": -128,
+    "q_max": 127,
+    "exp_lut_entries": 256,
+    "exp_lut_input_frac_bits": 5,
+    "exp_lut_output_bits": 16,
+    "exp_lut_output_frac_bits": 15,
+    "exp_lut_min_delta": -8.0,
+    "dyadic_m0_bits": 31,
+    "dyadic_shift_bits": 6,
+    "softmax_acc_bits": 32,
+    "round_mode": "round_half_even"
+  },
+  "exp_lut": {
+    "path": "exp_lut.hex",
+    "shape": [
+      256
+    ],
+    "dtype": "uint16",
+    "bit_width": 16,
+    "signed": false,
+    "count": 256
+  },
+  "cases": {
+    "unit_mac": {
+      "case_type": "unit_mac",
+      "description": "8x32 INT8 matrix-multiply MAC block yielding 8x8 INT32 outputs",
+      "files": {
+        "a_int8": {
+          "path": "unit_mac/a_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "b_int8": {
+          "path": "unit_mac/b_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "golden_out": {
+          "path": "unit_mac/golden_out.hex",
+          "shape": [
+            8,
+            8
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 64
+        }
+      }
+    },
+    "unit_softmax": {
+      "case_type": "unit_softmax",
+      "description": "2-tile (tile_bc=8) online Softmax + PV unit block with alpha & LUT saturation",
+      "tile_bc": 8,
+      "exp_frac_bits": 15,
+      "files": {
+        "s_fp_int32": {
+          "path": "unit_softmax/s_fp_int32.hex",
+          "shape": [
+            4,
+            16
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 64
+        },
+        "v_int8": {
+          "path": "unit_softmax/v_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "golden_m_int32": {
+          "path": "unit_softmax/golden_m_int32.hex",
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 4
+        },
+        "golden_l_acc_int32": {
+          "path": "unit_softmax/golden_l_acc_int32.hex",
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 4
+        },
+        "golden_o_acc_int40": {
+          "path": "unit_softmax/golden_o_acc_int40.hex",
+          "shape": [
+            4,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 128
+        },
+        "golden_out": {
+          "path": "unit_softmax/golden_out.hex",
+          "shape": [
+            4,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 128
+        }
+      }
+    },
+    "unit_requant": {
+      "case_type": "unit_requant",
+      "description": "Dyadic M0*2^-n requantization block (INT32->INT8 saturation & INT32->INT32)",
+      "dyadic_int8": {
+        "m0": 1932735283,
+        "shift": 46,
+        "real_scale": 2.7465820312499997e-05
+      },
+      "dyadic_int32": {
+        "m0": 1374389535,
+        "shift": 40,
+        "real_scale": 0.00125
+      },
+      "files": {
+        "in_int32": {
+          "path": "unit_requant/in_int32.hex",
+          "shape": [
+            64
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 64
+        },
+        "golden_out": {
+          "path": "unit_requant/golden_out.hex",
+          "shape": [
+            64
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 64
+        },
+        "golden_out_int32": {
+          "path": "unit_requant/golden_out_int32.hex",
+          "shape": [
+            64
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 64
+        }
+      }
+    },
+    "decode_step": {
+      "case_type": "attention",
+      "description": "TinyTransformer layer-0 head-0 decode step (T_q=1, T_k=32, tile_bc=8)",
+      "tile_bc": 8,
+      "causal": true,
+      "q_offset": 31,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1684590666,
+        "shift": 44,
+        "real_scale": 9.575789286285589e-05
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.003732066798928294,
+        "scale_k": 0.004535761217812628,
+        "scale_v": 0.004713450627730638,
+        "scale_o": 0.004713450627730638
+      },
+      "files": {
+        "q_int8": {
+          "path": "decode_step/q_int8.hex",
+          "shape": [
+            1,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 32
+        },
+        "k_int8": {
+          "path": "decode_step/k_int8.hex",
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 1024
+        },
+        "v_int8": {
+          "path": "decode_step/v_int8.hex",
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 1024
+        },
+        "golden_out": {
+          "path": "decode_step/golden_out.hex",
+          "shape": [
+            1,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 32
+        },
+        "golden_m_int32": {
+          "path": "decode_step/golden_m_int32.hex",
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 1
+        },
+        "golden_l_acc_int32": {
+          "path": "decode_step/golden_l_acc_int32.hex",
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 1
+        },
+        "golden_o_acc_int40": {
+          "path": "decode_step/golden_o_acc_int40.hex",
+          "shape": [
+            1,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 32
+        },
+        "golden_o_fp_int32": {
+          "path": "decode_step/golden_o_fp_int32.hex",
+          "shape": [
+            1,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 32
+        }
+      }
+    },
+    "prefill_causal": {
+      "case_type": "attention",
+      "description": "TinyTransformer layer-0 head-0 causal prefill (T_q=16, T_k=16, tile_bc=8)",
+      "tile_bc": 8,
+      "causal": true,
+      "q_offset": 0,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1829159800,
+        "shift": 44,
+        "real_scale": 0.00010397569667864975
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.004290749951447726,
+        "scale_k": 0.004283745326109138,
+        "scale_v": 0.004625746342826281,
+        "scale_o": 0.004625746342826281
+      },
+      "files": {
+        "q_int8": {
+          "path": "prefill_causal/q_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "k_int8": {
+          "path": "prefill_causal/k_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "v_int8": {
+          "path": "prefill_causal/v_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "golden_out": {
+          "path": "prefill_causal/golden_out.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "golden_m_int32": {
+          "path": "prefill_causal/golden_m_int32.hex",
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 16
+        },
+        "golden_l_acc_int32": {
+          "path": "prefill_causal/golden_l_acc_int32.hex",
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 16
+        },
+        "golden_o_acc_int40": {
+          "path": "prefill_causal/golden_o_acc_int40.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 512
+        },
+        "golden_o_fp_int32": {
+          "path": "prefill_causal/golden_o_fp_int32.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 512
+        }
+      }
+    },
+    "corner_zeros": {
+      "case_type": "attention",
+      "description": "All-zero Q/K/V corner case verifying zero-guard & neutral output",
+      "tile_bc": 8,
+      "causal": true,
+      "q_offset": 8,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1243955405,
+        "shift": 37,
+        "real_scale": 0.009050966799187809
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.04,
+        "scale_k": 0.04,
+        "scale_v": 0.04,
+        "scale_o": 0.04
+      },
+      "files": {
+        "q_int8": {
+          "path": "corner_zeros/q_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "k_int8": {
+          "path": "corner_zeros/k_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "v_int8": {
+          "path": "corner_zeros/v_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "golden_out": {
+          "path": "corner_zeros/golden_out.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "golden_m_int32": {
+          "path": "corner_zeros/golden_m_int32.hex",
+          "shape": [
+            8,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 8
+        },
+        "golden_l_acc_int32": {
+          "path": "corner_zeros/golden_l_acc_int32.hex",
+          "shape": [
+            8,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 8
+        },
+        "golden_o_acc_int40": {
+          "path": "corner_zeros/golden_o_acc_int40.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 256
+        },
+        "golden_o_fp_int32": {
+          "path": "corner_zeros/golden_o_fp_int32.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 256
+        }
+      }
+    },
+    "corner_minmax": {
+      "case_type": "attention",
+      "description": "Alternating -128/127 extreme INT8 saturation & int40 accumulator stress",
+      "tile_bc": 8,
+      "causal": true,
+      "q_offset": 8,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1243955405,
+        "shift": 37,
+        "real_scale": 0.009050966799187809
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.04,
+        "scale_k": 0.04,
+        "scale_v": 0.04,
+        "scale_o": 0.04
+      },
+      "files": {
+        "q_int8": {
+          "path": "corner_minmax/q_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "k_int8": {
+          "path": "corner_minmax/k_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "v_int8": {
+          "path": "corner_minmax/v_int8.hex",
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 512
+        },
+        "golden_out": {
+          "path": "corner_minmax/golden_out.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "golden_m_int32": {
+          "path": "corner_minmax/golden_m_int32.hex",
+          "shape": [
+            8,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 8
+        },
+        "golden_l_acc_int32": {
+          "path": "corner_minmax/golden_l_acc_int32.hex",
+          "shape": [
+            8,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 8
+        },
+        "golden_o_acc_int40": {
+          "path": "corner_minmax/golden_o_acc_int40.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 256
+        },
+        "golden_o_fp_int32": {
+          "path": "corner_minmax/golden_o_fp_int32.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 256
+        }
+      }
+    },
+    "corner_extreme_scores": {
+      "case_type": "attention",
+      "description": "Extreme score jumps forcing alpha_fp=0 rescale and exp_lut saturation to 0",
+      "tile_bc": 8,
+      "causal": true,
+      "q_offset": 16,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1243955405,
+        "shift": 37,
+        "real_scale": 0.009050966799187809
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.04,
+        "scale_k": 0.04,
+        "scale_v": 0.04,
+        "scale_o": 0.04
+      },
+      "files": {
+        "q_int8": {
+          "path": "corner_extreme_scores/q_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "k_int8": {
+          "path": "corner_extreme_scores/k_int8.hex",
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 768
+        },
+        "v_int8": {
+          "path": "corner_extreme_scores/v_int8.hex",
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 768
+        },
+        "golden_out": {
+          "path": "corner_extreme_scores/golden_out.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "golden_m_int32": {
+          "path": "corner_extreme_scores/golden_m_int32.hex",
+          "shape": [
+            8,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 8
+        },
+        "golden_l_acc_int32": {
+          "path": "corner_extreme_scores/golden_l_acc_int32.hex",
+          "shape": [
+            8,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 8
+        },
+        "golden_o_acc_int40": {
+          "path": "corner_extreme_scores/golden_o_acc_int40.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 256
+        },
+        "golden_o_fp_int32": {
+          "path": "corner_extreme_scores/golden_o_fp_int32.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 256
+        }
+      }
+    },
+    "corner_masked_row": {
+      "case_type": "attention",
+      "description": "Causal attention with q_offset=-1 so query row 0 is fully masked",
+      "tile_bc": 4,
+      "causal": true,
+      "q_offset": -1,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1243955405,
+        "shift": 37,
+        "real_scale": 0.009050966799187809
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.04,
+        "scale_k": 0.04,
+        "scale_v": 0.04,
+        "scale_o": 0.04
+      },
+      "files": {
+        "q_int8": {
+          "path": "corner_masked_row/q_int8.hex",
+          "shape": [
+            4,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 128
+        },
+        "k_int8": {
+          "path": "corner_masked_row/k_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "v_int8": {
+          "path": "corner_masked_row/v_int8.hex",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 256
+        },
+        "golden_out": {
+          "path": "corner_masked_row/golden_out.hex",
+          "shape": [
+            4,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 128
+        },
+        "golden_m_int32": {
+          "path": "corner_masked_row/golden_m_int32.hex",
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 4
+        },
+        "golden_l_acc_int32": {
+          "path": "corner_masked_row/golden_l_acc_int32.hex",
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 4
+        },
+        "golden_o_acc_int40": {
+          "path": "corner_masked_row/golden_o_acc_int40.hex",
+          "shape": [
+            4,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 128
+        },
+        "golden_o_fp_int32": {
+          "path": "corner_masked_row/golden_o_fp_int32.hex",
+          "shape": [
+            4,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 128
+        }
+      }
+    },
+    "corner_back_to_back_tiles": {
+      "case_type": "attention",
+      "description": "Non-divisible T_k=21 across 3 back-to-back tiles (8+8+5) with T_q=11",
+      "tile_bc": 8,
+      "causal": true,
+      "q_offset": 10,
+      "exp_frac_bits": 15,
+      "qk_dyadic": {
+        "m0": 1243955405,
+        "shift": 37,
+        "real_scale": 0.009050966799187809
+      },
+      "out_dyadic": {
+        "m0": 1073741824,
+        "shift": 45,
+        "real_scale": 3.0517578125e-05
+      },
+      "scales": {
+        "scale_q": 0.04,
+        "scale_k": 0.04,
+        "scale_v": 0.04,
+        "scale_o": 0.04
+      },
+      "files": {
+        "q_int8": {
+          "path": "corner_back_to_back_tiles/q_int8.hex",
+          "shape": [
+            11,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 352
+        },
+        "k_int8": {
+          "path": "corner_back_to_back_tiles/k_int8.hex",
+          "shape": [
+            21,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 672
+        },
+        "v_int8": {
+          "path": "corner_back_to_back_tiles/v_int8.hex",
+          "shape": [
+            21,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 672
+        },
+        "golden_out": {
+          "path": "corner_back_to_back_tiles/golden_out.hex",
+          "shape": [
+            11,
+            32
+          ],
+          "dtype": "int8",
+          "bit_width": 8,
+          "signed": true,
+          "count": 352
+        },
+        "golden_m_int32": {
+          "path": "corner_back_to_back_tiles/golden_m_int32.hex",
+          "shape": [
+            11,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 11
+        },
+        "golden_l_acc_int32": {
+          "path": "corner_back_to_back_tiles/golden_l_acc_int32.hex",
+          "shape": [
+            11,
+            1
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 11
+        },
+        "golden_o_acc_int40": {
+          "path": "corner_back_to_back_tiles/golden_o_acc_int40.hex",
+          "shape": [
+            11,
+            32
+          ],
+          "dtype": "int40",
+          "bit_width": 40,
+          "signed": true,
+          "count": 352
+        },
+        "golden_o_fp_int32": {
+          "path": "corner_back_to_back_tiles/golden_o_fp_int32.hex",
+          "shape": [
+            11,
+            32
+          ],
+          "dtype": "int32",
+          "bit_width": 32,
+          "signed": true,
+          "count": 352
+        }
+      }
+    }
+  }
+}

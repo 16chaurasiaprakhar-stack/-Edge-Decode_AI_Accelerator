@@ -1,0 +1,48 @@
+[*]
+[*] GTKWave Analyzer save file for EdgeDecode decode_step demo
+[*] Open with: gtkwave demo/out/demo_decode.vcd demo/edge_decode.gtkw
+[*]
+[dumpfile] "demo/out/demo_decode.vcd"
+[savefile] "demo/edge_decode.gtkw"
+[timestart] 0
+[size] 1440 860
+[pos] -1 -1
+*-8.000000 100 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_demo_decode.
+[treeopen] tb_demo_decode.dut.
+[sst_width] 260
+[signals_width] 240
+[sst_expanded] 1
+[sst_vpaned_height] 260
+@200
+-Clock, Reset & Top Control
+@28
+tb_demo_decode.clk
+tb_demo_decode.rst_n
+tb_demo_decode.start
+tb_demo_decode.done
+@200
+-Tile Controller FSM (0=IDLE,2=LOAD_Q,4=LOAD_KV,5=QKT,6=REQ_QK,7=SM,8=RESC,9=PV,11=DIV,12=REQ_OUT,13=STORE,14=DONE)
+@24
+tb_demo_decode.dut.u_ctrl.state[3:0]
+tb_demo_decode.dut.state_dbg[3:0]
+@200
+-External 64-bit DMA Handshakes (with Backpressure)
+@28
+tb_demo_decode.dma_rd_req_valid
+tb_demo_decode.dma_rd_req_ready
+tb_demo_decode.dma_rd_valid
+tb_demo_decode.dma_rd_ready
+tb_demo_decode.dma_wr_valid
+tb_demo_decode.dma_wr_ready
+@200
+-8x8 Systolic Array (0=QKT, 1=PV_LO, 2=PV_HI) & Online Softmax
+@24
+tb_demo_decode.dut.sa_mode[1:0]
+@28
+tb_demo_decode.dut.sa_start
+tb_demo_decode.dut.sa_done
+tb_demo_decode.dut.sm_start
+tb_demo_decode.dut.sm_done
+[pattern_trace] 1
+[pattern_trace] 0

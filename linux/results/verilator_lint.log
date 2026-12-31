@@ -1,0 +1,127 @@
+%Warning-WIDTHTRUNC: rtl/tile_controller.sv:128:29: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's SHIFTR generates 7 bits.
+                                                  : ... note: In instance 'attention_top.u_ctrl'
+  128 |     assign n_sub_comb       = (br_eff_comb + 7'd7) >> 3;
+      |                             ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.052
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: rtl/tile_controller.sv:215:43: Operator ASSIGNDLY expects 5 bits on the Assign RHS, but Assign RHS's SHIFTR generates 11 bits.
+                                                  : ... note: In instance 'attention_top.u_ctrl'
+  215 |                         n_q_blocks        <= (cfg_seq_len_q + 11'd63) >> 6;
+      |                                           ^~
+%Warning-WIDTHTRUNC: rtl/tile_controller.sv:216:43: Operator ASSIGNDLY expects 8 bits on the Assign RHS, but Assign RHS's SHIFTR generates 11 bits.
+                                                  : ... note: In instance 'attention_top.u_ctrl'
+  216 |                         n_kv_tiles        <= (cfg_seq_len_kv + 11'd7) >> 3;
+      |                                           ^~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:108:25: Signal is not used: 'state_dbg'
+                                                  : ... note: In instance 'attention_top'
+  108 |     ctrl_state_e        state_dbg;
+      |                         ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.052
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:114:25: Signal is not used: 'cur_n_kv_tiles'
+                                                  : ... note: In instance 'attention_top'
+  114 |     logic [7:0]         cur_n_kv_tiles;
+      |                         ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:115:25: Signal is not used: 'cur_kv_len'
+                                                  : ... note: In instance 'attention_top'
+  115 |     logic [3:0]         cur_kv_len;
+      |                         ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:214:18: Signal is not used: 'k_rd_valid'
+                                                  : ... note: In instance 'attention_top'
+  214 |     logic        k_rd_valid [0:1];
+      |                  ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:223:18: Signal is not used: 'v_rd_valid'
+                                                  : ... note: In instance 'attention_top'
+  223 |     logic        v_rd_valid [0:1];
+      |                  ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:232:19: Signal is not used: 's_rd_valid'
+                                                  : ... note: In instance 'attention_top'
+  232 |     logic         s_rd_valid [0:1];
+      |                   ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:250:18: Signal is not used: 'ml_rd_valid'
+                                                  : ... note: In instance 'attention_top'
+  250 |     logic        ml_rd_valid;
+      |                  ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:259:19: Signal is not used: 'oacc_rd_valid'
+                                                  : ... note: In instance 'attention_top'
+  259 |     logic         oacc_rd_valid;
+      |                   ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:361:44: Signal is not used: 'sa_busy'
+                                                  : ... note: In instance 'attention_top'
+  361 |     logic                                  sa_busy;
+      |                                            ^~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:431:44: Signal is not used: 'div_busy'
+                                                  : ... note: In instance 'attention_top'
+  431 |     logic                                  div_busy;
+      |                                            ^~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:557:17: Bits of signal are not used: 'lkv_resp_v_off'[5]
+                                                  : ... note: In instance 'attention_top'
+  557 |     logic [5:0] lkv_resp_v_off;
+      |                 ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/attention_top.sv:628:17: Bits of signal are not used: 'lkv_req_v_off'[5]
+                                                  : ... note: In instance 'attention_top'
+  628 |     logic [5:0] lkv_req_v_off;
+      |                 ^~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: rtl/softmax_unit.sv:5:22: Parameter is not used: 'EXP_LUT_HEX'
+                                              : ... note: In instance 'attention_top.u_softmax'
+    5 |     parameter string EXP_LUT_HEX = "model/vectors/exp_lut.hex"
+      |                      ^~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.052
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/softmax_unit.sv:344:36: Bits of signal are not used: 'alpha_neg_delta'[32:8]
+                                                 : ... note: In instance 'attention_top.u_softmax'
+  344 |     logic signed [DELTA_WIDTH-1:0] alpha_neg_delta;
+      |                                    ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/softmax_unit.sv:358:44: Bits of signal are not used: 'p_neg'[32:8]
+                                                 : ... note: In instance 'attention_top.u_softmax'
+  358 |             logic signed [DELTA_WIDTH-1:0] p_neg;
+      |                                            ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/softmax_unit.sv:399:25: Bits of signal are not used: 'l_scaled_64'[63:32]
+                                                 : ... note: In instance 'attention_top.u_softmax'
+  399 |     logic signed [63:0] l_scaled_64;
+      |                         ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/softmax_unit.sv:481:44: Bits of signal are not used: 'o_resc_64'[63:40]
+                                                 : ... note: In instance 'attention_top.u_softmax'
+  481 |             logic signed [63:0]            o_resc_64;
+      |                                            ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/softmax_unit.sv:541:18: Bits of signal are not used: 'div_rem_r'[31]
+                                                 : ... note: In instance 'attention_top.u_softmax'
+  541 |     logic [31:0] div_rem_r;
+      |                  ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/softmax_unit.sv:542:18: Bits of signal are not used: 'div_quot_r'[55]
+                                                 : ... note: In instance 'attention_top.u_softmax'
+  542 |     logic [55:0] div_quot_r;
+      |                  ^~~~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:10:20: Parameter is not used: 'D_MODEL'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   10 |     localparam int D_MODEL           = N_HEADS * HEAD_DIM;
+      |                    ^~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:11:20: Parameter is not used: 'K_SLICES'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   11 |     localparam int K_SLICES          = HEAD_DIM / ARRAY_SIZE;   
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:12:20: Parameter is not used: 'SRAM_BYTES'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   12 |     localparam int SRAM_BYTES        = 65536;
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:21:20: Parameter is not used: 'EXP_LUT_ENTRIES'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   21 |     localparam int EXP_LUT_ENTRIES   = 256;
+      |                    ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:23:20: Parameter is not used: 'EXP_IN_FRAC'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   23 |     localparam int EXP_IN_FRAC       = 5;    
+      |                    ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:26:41: Parameter is not used: 'EXP_ONE_UQ15'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   26 |     localparam logic [EXP_OUT_BITS-1:0] EXP_ONE_UQ15 = 16'h8000;
+      |                                         ^~~~~~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:31:20: Parameter is not used: 'INT8_MIN'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   31 |     localparam int INT8_MIN          = -128;
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: rtl/pkg_params.sv:32:20: Parameter is not used: 'INT8_MAX'
+                                             : ... note: In instance 'attention_top.u_systolic.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   32 |     localparam int INT8_MAX          = 127;
+      |                    ^~~~~~~~
+%Error: Exiting due to 30 warning(s)

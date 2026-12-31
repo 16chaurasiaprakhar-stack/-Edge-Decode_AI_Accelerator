@@ -1,0 +1,83 @@
+rm -f <scratch>/results_test_systolic.xml
+mkdir -p <scratch>/sim_build_test_systolic
+<tools>/bin/verilator -cc --exe -Mdir <scratch>/sim_build_test_systolic --top-module systolic_array --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,<python-site-packages>/cocotb/libs -L<python-site-packages>/cocotb/libs -lcocotbvpi_verilator" --Wall -Wno-DECLFILENAME --assert <EdgeDecode>/rtl/pkg_params.sv <EdgeDecode>/rtl/mac_unit.sv <EdgeDecode>/rtl/pe.sv <EdgeDecode>/rtl/systolic_array.sv <EdgeDecode>/rtl/sram_buffer.sv <EdgeDecode>/rtl/requant.sv <EdgeDecode>/rtl/softmax_unit.sv <EdgeDecode>/rtl/tile_controller.sv <EdgeDecode>/rtl/attention_top.sv <python-site-packages>/cocotb/share/lib/verilator/verilator.cpp
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:6:20: Parameter is not used: 'TILE_BC'
+                                                                           : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+    6 |     localparam int TILE_BC           = 8;
+      |                    ^~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.052
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:7:20: Parameter is not used: 'TILE_BR'
+                                                                           : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+    7 |     localparam int TILE_BR           = 64;
+      |                    ^~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:10:20: Parameter is not used: 'D_MODEL'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   10 |     localparam int D_MODEL           = N_HEADS * HEAD_DIM;
+      |                    ^~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:11:20: Parameter is not used: 'K_SLICES'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   11 |     localparam int K_SLICES          = HEAD_DIM / ARRAY_SIZE;   
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:12:20: Parameter is not used: 'SRAM_BYTES'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   12 |     localparam int SRAM_BYTES        = 65536;
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:17:20: Parameter is not used: 'O_ACC_WIDTH'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   17 |     localparam int O_ACC_WIDTH       = 40;
+      |                    ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:21:20: Parameter is not used: 'EXP_LUT_ENTRIES'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   21 |     localparam int EXP_LUT_ENTRIES   = 256;
+      |                    ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:22:20: Parameter is not used: 'EXP_LUT_ADDR_W'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   22 |     localparam int EXP_LUT_ADDR_W    = 8;
+      |                    ^~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:23:20: Parameter is not used: 'EXP_IN_FRAC'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   23 |     localparam int EXP_IN_FRAC       = 5;    
+      |                    ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:25:20: Parameter is not used: 'EXP_OUT_FRAC'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   25 |     localparam int EXP_OUT_FRAC      = 15;
+      |                    ^~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:26:41: Parameter is not used: 'EXP_ONE_UQ15'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   26 |     localparam logic [EXP_OUT_BITS-1:0] EXP_ONE_UQ15 = 16'h8000;
+      |                                         ^~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:27:47: Parameter is not used: 'EXP_CUTOFF_DELTA'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   27 |     localparam logic signed [DELTA_WIDTH-1:0] EXP_CUTOFF_DELTA = -33'sd256;
+      |                                               ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:30:45: Parameter is not used: 'NEG_INF_INT32'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   30 |     localparam logic signed [ACC_WIDTH-1:0] NEG_INF_INT32 = 32'shC000_0000;  
+      |                                             ^~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:31:20: Parameter is not used: 'INT8_MIN'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   31 |     localparam int INT8_MIN          = -128;
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:32:20: Parameter is not used: 'INT8_MAX'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   32 |     localparam int INT8_MAX          = 127;
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:33:46: Parameter is not used: 'INT8_MIN_Q'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   33 |     localparam logic signed [DATA_WIDTH-1:0] INT8_MIN_Q = -8'sd128;
+      |                                              ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:34:46: Parameter is not used: 'INT8_MAX_Q'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   34 |     localparam logic signed [DATA_WIDTH-1:0] INT8_MAX_Q = 8'sd127;
+      |                                              ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:37:20: Parameter is not used: 'DYADIC_M0_BITS'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   37 |     localparam int DYADIC_M0_BITS    = 31;
+      |                    ^~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:38:20: Parameter is not used: 'DYADIC_SHIFT_BITS'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   38 |     localparam int DYADIC_SHIFT_BITS = 6;    
+      |                    ^~~~~~~~~~~~~~~~~
+%Error: Exiting due to 19 warning(s)
+make: *** [<python-site-packages>/cocotb_tools/makefiles/simulators/Makefile.verilator:65: <scratch>/sim_build_test_systolic/Vtop.mk] Error 1

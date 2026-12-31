@@ -1,0 +1,147 @@
+OpenSTA 3.1.0 12683d645c Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+>>> Loading Liberty: <PDK_ROOT>/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+>>> Reading netlist: <EdgeDecode>/linux/yosys/attention_top_sky130.v
+>>> Linking design: attention_top
+>>> Resolved library name(s): sky130_fd_sc_hd__tt_025C_1v80
+>>> Linked leaf cell count: 764489
+>>> Reading SDC: <EdgeDecode>/linux/sta/attention_top.sdc
+
+=== Worst Setup Path (report_checks -path_delay max) ===
+Startpoint: _1283960_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1266374_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _1283960_/CLK (sky130_fd_sc_hd__dfrtp_1)
+ 401.900  401.900 ^ _1283960_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.000  401.900 ^ _1266374_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+          401.900   data arrival time
+
+  20.000   20.000   clock clk (rise edge)
+   0.000   20.000   clock network delay (ideal)
+  -0.250   19.750   clock uncertainty
+   0.000   19.750   clock reconvergence pessimism
+           19.750 ^ _1266374_/CLK (sky130_fd_sc_hd__dfrtp_1)
+-154.149 -134.399   library recovery time
+         -134.399   data required time
+-----------------------------------------------------------
+         -134.399   data required time
+         -401.900   data arrival time
+-----------------------------------------------------------
+         -536.299   slack (VIOLATED)
+
+
+Startpoint: _1274652_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1282467_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _1274652_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.361    0.361 v _1274652_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.087    0.448 ^ _0756940_/Y (sky130_fd_sc_hd__clkinv_1)
+ 851.907  852.354 v _0756948_/Y (sky130_fd_sc_hd__o21ai_0)
+69223.969 70076.328 ^ _0756949_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.029 70076.359 v _0920164_/Y (sky130_fd_sc_hd__nand2_1)
+   0.044 70076.398 ^ _0920166_/Y (sky130_fd_sc_hd__nand2_1)
+   0.568 70076.969 v _0920170_/Y (sky130_fd_sc_hd__a21oi_1)
+  19.601 70096.570 ^ _0920178_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.262 70096.836 v _0920179_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.473 70097.305 ^ _0920211_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.109 70097.414 v _0920275_/Y (sky130_fd_sc_hd__mux2i_1)
+   1.688 70099.102 ^ _0920403_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.167 70099.273 v _0920659_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.742 70100.016 ^ _0920660_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.000 70100.016 ^ _1282467_/D (sky130_fd_sc_hd__dfrtp_1)
+         70100.016   data arrival time
+
+  20.000   20.000   clock clk (rise edge)
+   0.000   20.000   clock network delay (ideal)
+  -0.250   19.750   clock uncertainty
+   0.000   19.750   clock reconvergence pessimism
+           19.750 ^ _1282467_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.187   19.563   library setup time
+           19.563   data required time
+-----------------------------------------------------------
+           19.563   data required time
+         -70100.016   data arrival time
+-----------------------------------------------------------
+         -70080.445   slack (VIOLATED)
+
+
+
+=== Worst Hold Path (report_checks -path_delay min) ===
+Startpoint: _1283960_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1266374_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _1283960_/CLK (sky130_fd_sc_hd__dfrtp_1)
+ 401.900  401.900 ^ _1283960_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.000  401.900 ^ _1266374_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+          401.900   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.250    0.250   clock uncertainty
+   0.000    0.250   clock reconvergence pessimism
+            0.250 ^ _1266374_/CLK (sky130_fd_sc_hd__dfrtp_1)
+ 152.500  152.750   library removal time
+          152.750   data required time
+-----------------------------------------------------------
+          152.750   data required time
+         -401.900   data arrival time
+-----------------------------------------------------------
+          249.149   slack (MET)
+
+
+Startpoint: _1282420_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1282424_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _1282420_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.291    0.291 ^ _1282420_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.000    0.291 ^ _1282424_/D (sky130_fd_sc_hd__dfrtp_1)
+            0.291   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.250    0.250   clock uncertainty
+   0.000    0.250   clock reconvergence pessimism
+            0.250 ^ _1282424_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.040    0.210   library hold time
+            0.210   data required time
+-----------------------------------------------------------
+            0.210   data required time
+           -0.291   data arrival time
+-----------------------------------------------------------
+            0.081   slack (MET)
+
+
+
+=== Total Negative Slack (report_tns) ===
+tns max -49035240.00
+
+=== Worst Negative Slack (report_wns) ===
+wns max -70080.45

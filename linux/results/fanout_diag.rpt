@@ -1,0 +1,116 @@
+OpenSTA 3.1.0 12683d645c Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+=== Worst Setup Path (report_checks -path_delay max -fields {fanout cap slew input_pins}) ===
+Startpoint: _1283960_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1266374_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _1283960_/CLK (sky130_fd_sc_hd__dfrtp_1)
+ 18571   67.446  569.929  401.900  401.900 ^ _1283960_/Q (sky130_fd_sc_hd__dfrtp_1)
+                 569.929    0.000  401.900 ^ _1266374_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                   401.900   data arrival time
+
+                   0.000   20.000   20.000   clock clk (rise edge)
+                            0.000   20.000   clock network delay (ideal)
+                           -0.250   19.750   clock uncertainty
+                            0.000   19.750   clock reconvergence pessimism
+                                    19.750 ^ _1266374_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -154.149 -134.399   library recovery time
+                                  -134.399   data required time
+---------------------------------------------------------------------------------
+                                  -134.399   data required time
+                                  -401.900   data arrival time
+---------------------------------------------------------------------------------
+                                  -536.299   slack (VIOLATED)
+
+
+Startpoint: _1274652_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1282467_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _1274652_/CLK (sky130_fd_sc_hd__dfrtp_1)
+     2    0.007    0.060    0.361    0.361 v _1274652_/Q (sky130_fd_sc_hd__dfrtp_1)
+                   0.060    0.000    0.361 v _0756940_/A (sky130_fd_sc_hd__clkinv_1)
+     6    0.013    0.079    0.087    0.448 ^ _0756940_/Y (sky130_fd_sc_hd__clkinv_1)
+                   0.079    0.000    0.448 ^ _0756948_/A1 (sky130_fd_sc_hd__o21ai_0)
+ 40961   92.356 1144.062  851.907  852.354 v _0756948_/Y (sky130_fd_sc_hd__o21ai_0)
+                1144.062    0.000  852.354 v _0756949_/A (sky130_fd_sc_hd__clkinv_1)
+ 40960   97.266    0.000 69223.969 70076.328 ^ _0756949_/Y (sky130_fd_sc_hd__clkinv_1)
+                   0.000    0.000 70076.328 ^ _0920164_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.002    0.027    0.029 70076.359 v _0920164_/Y (sky130_fd_sc_hd__nand2_1)
+                   0.027    0.000 70076.359 v _0920166_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.002   24.816    0.044 70076.398 ^ _0920166_/Y (sky130_fd_sc_hd__nand2_1)
+                  24.816    0.000 70076.398 ^ _0920170_/A2 (sky130_fd_sc_hd__a21oi_1)
+     1    0.002   85.967    0.568 70076.969 v _0920170_/Y (sky130_fd_sc_hd__a21oi_1)
+                  85.967    0.000 70076.969 v _0920178_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002   11.976   19.601 70096.570 ^ _0920178_/Y (sky130_fd_sc_hd__o21ai_0)
+                  11.976    0.000 70096.570 ^ _0920179_/A1 (sky130_fd_sc_hd__mux2i_1)
+     1    0.002    1.193    0.262 70096.836 v _0920179_/Y (sky130_fd_sc_hd__mux2i_1)
+                   1.193    0.000 70096.836 v _0920211_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002    0.286    0.473 70097.305 ^ _0920211_/Y (sky130_fd_sc_hd__o21ai_0)
+                   0.286    0.000 70097.305 ^ _0920275_/A1 (sky130_fd_sc_hd__mux2i_1)
+     1    0.002    6.582    0.109 70097.414 v _0920275_/Y (sky130_fd_sc_hd__mux2i_1)
+                   6.582    0.000 70097.414 v _0920403_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002    3.130    1.688 70099.102 ^ _0920403_/Y (sky130_fd_sc_hd__o21ai_0)
+                   3.130    0.000 70099.102 ^ _0920659_/A1 (sky130_fd_sc_hd__mux2i_1)
+     1    0.002    2.530    0.167 70099.273 v _0920659_/Y (sky130_fd_sc_hd__mux2i_1)
+                   2.530    0.000 70099.273 v _0920660_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002    0.692    0.742 70100.016 ^ _0920660_/Y (sky130_fd_sc_hd__o21ai_0)
+                   0.692    0.000 70100.016 ^ _1282467_/D (sky130_fd_sc_hd__dfrtp_1)
+                                  70100.016   data arrival time
+
+                   0.000   20.000   20.000   clock clk (rise edge)
+                            0.000   20.000   clock network delay (ideal)
+                           -0.250   19.750   clock uncertainty
+                            0.000   19.750   clock reconvergence pessimism
+                                    19.750 ^ _1282467_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                           -0.187   19.563   library setup time
+                                    19.563   data required time
+---------------------------------------------------------------------------------
+                                    19.563   data required time
+                                  -70100.016   data arrival time
+---------------------------------------------------------------------------------
+                                  -70080.445   slack (VIOLATED)
+
+
+
+=== report_check_types -max_fanout -max_slew -max_capacitance ===
+max slew
+
+Pin                                     Limit     Slew    Slack
+---------------------------------------------------------------
+_0756948_/Y                             1.484 2716.379 -2714.894 (VIOLATED)
+
+max capacitance
+
+Pin                                     Limit      Cap    Slack
+---------------------------------------------------------------
+_0756948_/Y                             0.050   97.270  -97.219 (VIOLATED)
+
+
+=== Top 10 Highest-Fanout Nets (verified in OpenSTA) ===
+NET clk | loads(fanout)=186509 | drv_pin=PORT:clk | drv_cell=TOP_PORT (input_port)
+NET _0197876_ | loads(fanout)=40961 | drv_pin=_0756948_/Y | drv_cell=_0756948_ (sky130_fd_sc_hd__o21ai_0)
+NET _0197877_ | loads(fanout)=40960 | drv_pin=_0756949_/Y | drv_cell=_0756949_ (sky130_fd_sc_hd__clkinv_1)
+NET _0197890_ | loads(fanout)=23041 | drv_pin=_0756962_/Y | drv_cell=_0756962_ (sky130_fd_sc_hd__nor2_1)
+NET gen_pp_sram[0].u_bank_k.rst_n | loads(fanout)=18571 | drv_pin=_1283960_/Q | drv_cell=_1283960_ (sky130_fd_sc_hd__dfrtp_1)
+NET _0197905_ | loads(fanout)=17920 | drv_pin=_0756977_/Y | drv_cell=_0756977_ (sky130_fd_sc_hd__clkinv_1)
+NET _0197904_ | loads(fanout)=12800 | drv_pin=_0756976_/Y | drv_cell=_0756976_ (sky130_fd_sc_hd__clkinv_1)
+NET _0022663_ | loads(fanout)=8193 | drv_pin=_0579708_/Y | drv_cell=_0579708_ (sky130_fd_sc_hd__nand2_1)
+NET _0055096_ | loads(fanout)=8193 | drv_pin=_0612205_/Y | drv_cell=_0612205_ (sky130_fd_sc_hd__nand2_1)
+NET _0087509_ | loads(fanout)=8193 | drv_pin=_0644681_/Y | drv_cell=_0644681_ (sky130_fd_sc_hd__nand2_1)
+NET _0139572_ | loads(fanout)=8193 | drv_pin=_0697254_/Y | drv_cell=_0697254_ (sky130_fd_sc_hd__o21ai_0)

@@ -1,0 +1,81 @@
+8. Printing statistics.
+
+=== attention_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+   577330        - wires
+   764848        - wire bits
+     1660        - public wires
+   188170        - public wire bits
+       31        - ports
+      291        - port bits
+   764489  8.4E+06 cells
+       64  720.691   sky130_fd_sc_hd__a2111o_1
+       32  280.269   sky130_fd_sc_hd__a2111oi_0
+        1    10.01   sky130_fd_sc_hd__a211o_2
+       90  675.648   sky130_fd_sc_hd__a211oi_1
+     3357 2.52E+04   sky130_fd_sc_hd__a21boi_0
+       45  394.128   sky130_fd_sc_hd__a21o_2
+   113543 5.68E+05   sky130_fd_sc_hd__a21oi_1
+       36  315.302   sky130_fd_sc_hd__a221oi_1
+        8   80.077   sky130_fd_sc_hd__a22o_2
+      187  1.4E+03   sky130_fd_sc_hd__a22oi_1
+        3   26.275   sky130_fd_sc_hd__a2bb2oi_1
+        1   11.261   sky130_fd_sc_hd__a311o_2
+        3   26.275   sky130_fd_sc_hd__a311oi_1
+       24  210.202   sky130_fd_sc_hd__a31o_2
+      636 3.98E+03   sky130_fd_sc_hd__a31oi_1
+       39  390.374   sky130_fd_sc_hd__a32o_1
+        1    8.758   sky130_fd_sc_hd__a32oi_1
+       12   135.13   sky130_fd_sc_hd__a41o_2
+      141 1.23E+03   sky130_fd_sc_hd__a41oi_1
+      459 3.45E+03   sky130_fd_sc_hd__and2_2
+       68   510.49   sky130_fd_sc_hd__and3_2
+       14  140.134   sky130_fd_sc_hd__and3b_2
+    20548 7.71E+04   sky130_fd_sc_hd__clkinv_1
+    18564 4.65E+05   sky130_fd_sc_hd__dfrtp_1
+        9  236.477   sky130_fd_sc_hd__dfstp_2
+   167936 5.04E+06   sky130_fd_sc_hd__edfxtp_1
+       79  593.069   sky130_fd_sc_hd__lpflow_inputiso0p_1
+     7262 7.27E+04   sky130_fd_sc_hd__maj3_1
+     1277 1.44E+04   sky130_fd_sc_hd__mux2_2
+    11266 1.13E+05   sky130_fd_sc_hd__mux2i_1
+   221140  8.3E+05   sky130_fd_sc_hd__nand2_1
+     6646 3.33E+04   sky130_fd_sc_hd__nand3_1
+       56  420.403   sky130_fd_sc_hd__nand3b_1
+     1181 7.39E+03   sky130_fd_sc_hd__nand4_1
+    40456 1.52E+05   sky130_fd_sc_hd__nor2_1
+     2850 1.43E+04   sky130_fd_sc_hd__nor3_1
+       87  653.126   sky130_fd_sc_hd__nor3b_1
+      770  4817.12   sky130_fd_sc_hd__nor4_1
+       33  289.027   sky130_fd_sc_hd__nor4b_1
+        9  101.347   sky130_fd_sc_hd__o2111a_1
+      238 2.08E+03   sky130_fd_sc_hd__o2111ai_1
+       46  460.442   sky130_fd_sc_hd__o211a_1
+      260 1.95E+03   sky130_fd_sc_hd__o211ai_1
+     3840 2.88E+04   sky130_fd_sc_hd__o21a_1
+    81552 4.08E+05   sky130_fd_sc_hd__o21ai_0
+      226  1.7E+03   sky130_fd_sc_hd__o21bai_1
+        9  101.347   sky130_fd_sc_hd__o221a_2
+      262 2.29E+03   sky130_fd_sc_hd__o221ai_1
+      206 1.29E+03   sky130_fd_sc_hd__o22ai_1
+       25   218.96   sky130_fd_sc_hd__o2bb2ai_1
+       66  578.054   sky130_fd_sc_hd__o311ai_0
+       36  360.346   sky130_fd_sc_hd__o31a_2
+      734 5.51E+03   sky130_fd_sc_hd__o31ai_1
+       22  192.685   sky130_fd_sc_hd__o32ai_1
+      577 5.05E+03   sky130_fd_sc_hd__o41ai_1
+      380  2377.28   sky130_fd_sc_hd__or2_2
+        1    8.758   sky130_fd_sc_hd__or2b_2
+       19  142.637   sky130_fd_sc_hd__or3_2
+       10   87.584   sky130_fd_sc_hd__or4_2
+    19869 1.74E+05   sky130_fd_sc_hd__xnor2_1
+        9  236.477   sky130_fd_sc_hd__xnor3_4
+    37168 3.26E+05   sky130_fd_sc_hd__xor2_1
+        1   27.526   sky130_fd_sc_hd__xor3_4
+
+   Chip area for module '\attention_top': 8397044.681611
+     of which used for sequential elements: 5507698.569608 (65.59%)
+

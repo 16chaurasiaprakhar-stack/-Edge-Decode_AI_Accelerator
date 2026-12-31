@@ -1,0 +1,112 @@
+rm -f <scratch>/results_test_systolic_nofatal.xml
+mkdir -p <scratch>/sim_build_test_systolic_nofatal
+<tools>/bin/verilator -cc --exe -Mdir <scratch>/sim_build_test_systolic_nofatal --top-module systolic_array --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,<python-site-packages>/cocotb/libs -L<python-site-packages>/cocotb/libs -lcocotbvpi_verilator" --Wall -Wno-DECLFILENAME --assert -Wno-fatal <EdgeDecode>/rtl/pkg_params.sv <EdgeDecode>/rtl/mac_unit.sv <EdgeDecode>/rtl/pe.sv <EdgeDecode>/rtl/systolic_array.sv <EdgeDecode>/rtl/sram_buffer.sv <EdgeDecode>/rtl/requant.sv <EdgeDecode>/rtl/softmax_unit.sv <EdgeDecode>/rtl/tile_controller.sv <EdgeDecode>/rtl/attention_top.sv <python-site-packages>/cocotb/share/lib/verilator/verilator.cpp
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:6:20: Parameter is not used: 'TILE_BC'
+                                                                           : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+    6 |     localparam int TILE_BC           = 8;
+      |                    ^~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.052
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:7:20: Parameter is not used: 'TILE_BR'
+                                                                           : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+    7 |     localparam int TILE_BR           = 64;
+      |                    ^~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:10:20: Parameter is not used: 'D_MODEL'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   10 |     localparam int D_MODEL           = N_HEADS * HEAD_DIM;
+      |                    ^~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:11:20: Parameter is not used: 'K_SLICES'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   11 |     localparam int K_SLICES          = HEAD_DIM / ARRAY_SIZE;   
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:12:20: Parameter is not used: 'SRAM_BYTES'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   12 |     localparam int SRAM_BYTES        = 65536;
+      |                    ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:17:20: Parameter is not used: 'O_ACC_WIDTH'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   17 |     localparam int O_ACC_WIDTH       = 40;
+      |                    ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:21:20: Parameter is not used: 'EXP_LUT_ENTRIES'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   21 |     localparam int EXP_LUT_ENTRIES   = 256;
+      |                    ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:22:20: Parameter is not used: 'EXP_LUT_ADDR_W'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   22 |     localparam int EXP_LUT_ADDR_W    = 8;
+      |                    ^~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:23:20: Parameter is not used: 'EXP_IN_FRAC'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   23 |     localparam int EXP_IN_FRAC       = 5;    
+      |                    ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:25:20: Parameter is not used: 'EXP_OUT_FRAC'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   25 |     localparam int EXP_OUT_FRAC      = 15;
+      |                    ^~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:26:41: Parameter is not used: 'EXP_ONE_UQ15'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   26 |     localparam logic [EXP_OUT_BITS-1:0] EXP_ONE_UQ15 = 16'h8000;
+      |                                         ^~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:27:47: Parameter is not used: 'EXP_CUTOFF_DELTA'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   27 |     localparam logic signed [DELTA_WIDTH-1:0] EXP_CUTOFF_DELTA = -33'sd256;
+      |                                               ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:30:45: Parameter is not used: 'NEG_INF_INT32'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   30 |     localparam logic signed [ACC_WIDTH-1:0] NEG_INF_INT32 = 32'shC000_0000;  
+      |                                             ^~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:31:20: Parameter is not used: 'INT8_MIN'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   31 |     localparam int INT8_MIN          = -128;
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:32:20: Parameter is not used: 'INT8_MAX'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   32 |     localparam int INT8_MAX          = 127;
+      |                    ^~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:33:46: Parameter is not used: 'INT8_MIN_Q'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   33 |     localparam logic signed [DATA_WIDTH-1:0] INT8_MIN_Q = -8'sd128;
+      |                                              ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:34:46: Parameter is not used: 'INT8_MAX_Q'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   34 |     localparam logic signed [DATA_WIDTH-1:0] INT8_MAX_Q = 8'sd127;
+      |                                              ^~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:37:20: Parameter is not used: 'DYADIC_M0_BITS'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   37 |     localparam int DYADIC_M0_BITS    = 31;
+      |                    ^~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: <EdgeDecode>/rtl/pkg_params.sv:38:20: Parameter is not used: 'DYADIC_SHIFT_BITS'
+                                                                            : ... note: In instance 'systolic_array.gen_pe_row[7].gen_pe_col[7].u_pe.u_mac'
+   38 |     localparam int DYADIC_SHIFT_BITS = 6;    
+      |                    ^~~~~~~~~~~~~~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev v5.052
+- Verilator: Built from 0.443 MB sources in 10 modules, into 2.026 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 0.990 s (elab=0.067, cvt=0.595, bld=0.000); cpu 0.303 s on 1 threads; allocated 33.098 MB
+make -C <scratch>/sim_build_test_systolic_nofatal  -f Vtop.mk
+make[1]: Entering directory '<scratch>/sim_build_test_systolic_nofatal'
+g++  -I.  -MMD -I<verilator-5.052>/share/verilator/include -I<verilator-5.052>/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -Os  -c -o verilator.o <python-site-packages>/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I<verilator-5.052>/share/verilator/include -I<verilator-5.052>/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated.o <verilator-5.052>/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I<verilator-5.052>/share/verilator/include -I<verilator-5.052>/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_dpi.o <verilator-5.052>/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I<verilator-5.052>/share/verilator/include -I<verilator-5.052>/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_vpi.o <verilator-5.052>/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I<verilator-5.052>/share/verilator/include -I<verilator-5.052>/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_threads.o <verilator-5.052>/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I<verilator-5.052>/share/verilator/include -I<verilator-5.052>/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -x c++-header Vtop__pch.h -o Vtop__pch.h.fast.gch
+In file included from /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h:9,
+                 from /usr/include/c++/11/cstdint:41,
+                 from <verilator-5.052>/share/verilator/include/verilatedos.h:381,
+                 from <verilator-5.052>/share/verilator/include/verilated.h:43,
+                 from Vtop__pch.h:20:
+Vtop_pkg_params.h:42:36: error: expected unqualified-id before ‘-’ token
+   42 |     static constexpr IData/*31:0*/ INT8_MIN = 0xffffff80U;
+      |                                    ^~~~~~~~
+Vtop_pkg_params.h:42:36: error: expected ‘)’ before ‘-’ token
+   42 |     static constexpr IData/*31:0*/ INT8_MIN = 0xffffff80U;
+      |                                    ^~~~~~~~
+Vtop_pkg_params.h:43:36: error: expected unqualified-id before numeric constant
+   43 |     static constexpr IData/*31:0*/ INT8_MAX = 0x0000007fU;
+      |                                    ^~~~~~~~
+Vtop_pkg_params.h:43:36: error: expected ‘)’ before numeric constant
+   43 |     static constexpr IData/*31:0*/ INT8_MAX = 0x0000007fU;
+      |                                    ^~~~~~~~
+make[1]: *** [<verilator-5.052>/share/verilator/include/verilated.mk:305: Vtop__pch.h.fast.gch] Error 1
+make[1]: Leaving directory '<scratch>/sim_build_test_systolic_nofatal'
+make: *** [<python-site-packages>/cocotb_tools/makefiles/simulators/Makefile.verilator:69: <scratch>/sim_build_test_systolic_nofatal/Vtop] Error 2

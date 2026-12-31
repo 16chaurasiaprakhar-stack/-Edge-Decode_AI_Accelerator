@@ -1,0 +1,64 @@
+# Yosys Sky130 HD synthesis script for EdgeDecode (attention_top).
+#
+# NOTE:
+#   - Plain Yosys .ys scripts do NOT expand shell environment variables natively.
+#     Run via: bash linux/yosys/run_yosys.sh
+#     which resolves $SKY130_LIB into a temporary copy and handles sv2v fallback.
+#   - If running directly without run_yosys.sh, substitute $SKY130_LIB with the
+#     absolute path to sky130_fd_sc_hd__tt_025C_1v80.lib first.
+#   - attention_axis_wrapper.sv is optional and is intentionally excluded here
+#     because attention_top is the standalone synthesis top module.
+#   - sv2v fallback: mac_unit.sv, pe.sv, systolic_array.sv, and tile_controller.sv
+#     use `import pkg_params::*;` in their module headers. Older Yosys builds
+#     whose native `read_verilog -sv` lacks TOK_IMPORT support must first flatten
+#     the 9 core RTL files with `sv2v` (handled automatically by run_yosys.sh).
+#   - SRAM caveat: sram_buffer.sv infers synchronous 1R1W arrays (20,992 B /
+#     167,936 bits total in attention_top) whose `initial` zero-fill does not
+#     apply to ASIC flows. Without Sky130 SRAM macros (e.g. OpenRAM), Yosys
+#     synthesizes these memories into flip-flops, causing very large area and
+#     runtime.
+
+# -----------------------------------------------------------------------------
+# 1. Read core SystemVerilog RTL in dependency order
+# -----------------------------------------------------------------------------
+read_verilog -sv rtl/pkg_params.sv
+read_verilog -sv rtl/mac_unit.sv
+read_verilog -sv rtl/pe.sv
+read_verilog -sv rtl/systolic_array.sv
+read_verilog -sv rtl/sram_buffer.sv
+read_verilog -sv rtl/requant.sv
+read_verilog -sv rtl/softmax_unit.sv
+read_verilog -sv rtl/tile_controller.sv
+read_verilog -sv rtl/attention_top.sv
+
+# -----------------------------------------------------------------------------
+# 2. Elaborate hierarchy and lower processes
+# -----------------------------------------------------------------------------
+hierarchy -check -top attention_top
+proc
+
+# -----------------------------------------------------------------------------
+# 3. Synthesize to generic gates (flattened, skip slow generic ABC pass)
+# -----------------------------------------------------------------------------
+synth -top attention_top -flatten -noabc
+
+# -----------------------------------------------------------------------------
+# 4. Technology map flip-flops and combinational logic to sky130_fd_sc_hd
+# -----------------------------------------------------------------------------
+dfflibmap -liberty $SKY130_LIB
+abc -fast -liberty $SKY130_LIB
+opt_clean -purge
+
+# Optional for P&R/LVS if constant ties need explicit tie cells:
+# hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+
+# -----------------------------------------------------------------------------
+# 5. Area/cell summary and structural checks
+# -----------------------------------------------------------------------------
+stat -liberty $SKY130_LIB
+check
+
+# -----------------------------------------------------------------------------
+# 6. Write gate-level netlist
+# -----------------------------------------------------------------------------
+write_verilog -noattr linux/yosys/attention_top_sky130.v
