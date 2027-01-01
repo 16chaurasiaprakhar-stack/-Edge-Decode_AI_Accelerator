@@ -25,7 +25,7 @@ Audited `tb/sv/tb_attention_top_sv.sv` (`103-143`), `tb/sv/tb_random_sv.sv` (`10
 
 ---
 
-## 2. Live `cocotb` Testbench Status (`cocotb 2.1.0` + `iverilog 12.0`)
+## 2. Live `cocotb` Testbench Status (`cocotb 2.1.0` + `iverilog 12.0`) 
 
 Executed individually via `cocotb_tools.runner.get_runner("icarus")` (`timescale=("1ns", "1ps")`):
 
