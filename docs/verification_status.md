@@ -42,7 +42,7 @@ All `6/6` `cocotb` testbenches pass live with `0` failures and `0` mismatches al
 
 ---
 
-## 3. End-to-End Verification Ledger (Phases 1–4)
+## 3. End-to-End Verification Ledger (Phases 1–4) 
 
 | Claim | Tool That Verified It | Verified Live Y/N |
 | :--- | :--- | :---: |
@@ -71,7 +71,7 @@ All `6/6` `cocotb` testbenches pass live with `0` failures and `0` mismatches al
 ---
 
 ## 4. `2026-12-31` Principal-Level Bug-Fix & Hardening Log
-
+ 
 All fixes below were applied, synced 9/9 into `openlane/attention_top/src/`, and re-verified live on Windows (`pytest 55/55`, `run_phase4.py 28/28 hex + 20/20 random`, `tb_axis_wrapper_sv 2/2`, `cocotb 6/6` on Icarus, `demo/run_demo.ps1 2/2`, Vivado 2025.2 `xvlog -sv` 0 warnings & OOC synthesis `0 errors / 0 critical warnings / 0 latches`):
 
 1. **P1 (`rtl/attention_top.sv`):** Latched `lat_seq_len_kv` (clamped `<= 2040`) and `lat_causal` on `start_eff && !busy && !done` and wired `gen_sm_mask` (`smf_mask_comb`) to them instead of live `cfg_seq_len_kv`/`cfg_causal`.
