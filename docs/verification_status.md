@@ -76,7 +76,7 @@ All fixes below were applied, synced 9/9 into `openlane/attention_top/src/`, and
 
 1. **P1 (`rtl/attention_top.sv`):** Latched `lat_seq_len_kv` (clamped `<= 2040`) and `lat_causal` on `start_eff && !busy && !done` and wired `gen_sm_mask` (`smf_mask_comb`) to them instead of live `cfg_seq_len_kv`/`cfg_causal`.
 2. **P2 (`rtl/attention_axis_wrapper.sv`):** Added `!core_busy && !core_done && !start_r` write-protection on CSRs `0x1..0x7` (verified by mid-run mutation test in `tb/sv/tb_axis_wrapper_sv.sv`) and documented synchronous `aresetn` contract.
-3. **P2 (`rtl/attention_top.sv`):** Guarded `dma_rd_ready` with `(lq_resp_cnt < lq_total_beats)` and `(lkv_resp_cnt < lkv_total_beats)` to prevent swallowing a beat during the 1-cycle `lq_init_active` tail under 0-latency streaming DMA.
+3. **P2 (`rtl/attention_top.sv`):** Guarded `dma_rd_ready` with `(lq_resp_cnt < lq_total_beats)` and `(lkv_resp_cnt < lkv_total_beats)` to prevent swallowing a beat during the 1-cycle `lq_init_active` tail under 0-latency streaming DMA. 
 4. **P2 (`rtl/tile_controller.sv`):** Added safe bounds clamping (`cfg_seq_len_q <= 1984`, `cfg_seq_len_kv <= 2040`) using 12-bit intermediate sums and fixed all 3 Verilator `WIDTHTRUNC` warnings (`n_sub_comb`, `n_q_blocks`, `n_kv_tiles`).
 5. **P2 (`rtl/pkg_params.sv`):** Removed unused `INT8_MIN` / `INT8_MAX` localparams that collided with `<stdint.h>` macros in Verilator 5.052 (`INT8_MIN_Q` / `INT8_MAX_Q` remain).
 6. **P3 (`rtl/softmax_unit.sv`, `tb/sv/tb_softmax_unit_sv.sv`):** Removed unused `EXP_LUT_HEX` parameter left over from `$readmemh` removal.
