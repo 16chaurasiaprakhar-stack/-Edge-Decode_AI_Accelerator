@@ -9,7 +9,7 @@ This document records the SystemVerilog DMA backpressure timing audit, live `coc
 Audited `tb/sv/tb_attention_top_sv.sv` (`103-143`), `tb/sv/tb_random_sv.sv` (`108-148`), and `rtl/attention_top.sv` (`522, 605, 635, 1376, 1403`).
 
 ### 1.1 Signal Generation & Stratified Event Queue Trace
-- **Testbench Ready Generation**:
+- **Testbench Ready Generation**: 
   - `tb/sv/tb_attention_top_sv.sv:103-104`: `dma_rd_req_ready` and `dma_wr_ready` are driven by continuous `assign` statements from the registered cycle counter `bp_cyc` (`(!bp_enable) || ((bp_cyc % 5) != 0)` and `((bp_cyc % 4) != 0)`).
   - `tb/sv/tb_random_sv.sv:108-109`: `dma_rd_req_ready` and `dma_wr_ready` are driven by continuous `assign` statements from the registered LFSR `lfsr_r` (`(p_bp == 0) || (lfsr_r[2:0] != 3'd0)` and `(lfsr_r[4:3] != 2'd0)`).
 - **Clock-Edge Execution Order (IEEE 1800 Active vs. NBA Regions)**:
