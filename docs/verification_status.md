@@ -1,4 +1,4 @@
-# EdgeDecode Pre-Phase-5 Verification Status & Audit Ledger
+# EdgeDecode Pre-Phase-5 Verification Status & Audit Ledger 
 
 This document records the SystemVerilog DMA backpressure timing audit, live `cocotb` execution results across all six testbenches, and the end-to-end Phases 1–4 verification ledger prior to Phase 5 Linux/ASIC handoff.
 
