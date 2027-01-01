@@ -4,7 +4,7 @@ This document records the SystemVerilog DMA backpressure timing audit, live `coc
 
 ---
 
-## 1. SystemVerilog DMA Backpressure Timing Audit 
+## 1. SystemVerilog DMA Backpressure Timing Audit
 
 Audited `tb/sv/tb_attention_top_sv.sv` (`103-143`), `tb/sv/tb_random_sv.sv` (`108-148`), and `rtl/attention_top.sv` (`522, 605, 635, 1376, 1403`).
 
@@ -82,3 +82,4 @@ All fixes below were applied, synced 9/9 into `openlane/attention_top/src/`, and
 6. **P3 (`rtl/softmax_unit.sv`, `tb/sv/tb_softmax_unit_sv.sv`):** Removed unused `EXP_LUT_HEX` parameter left over from `$readmemh` removal.
 7. **Build/Constraint fixes:** Changed `tb/Makefile` `clean:` → `clean::` (`cocotb 2.1.0` compatibility), isolated per-target `SIM_BUILD` directories (`$(BUILD_DIR)/cocotb_*`) + added `-Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM` for `SIM=verilator`, and replaced `remove_from_collection` in `openlane/attention_top/constraints.sdc` with OpenSTA-compatible `foreach` loop.
 8. **Cross-OS Verification (`2026-12-31` Linux run confirmed 9/9 RTL SHA256 match):** `pytest 55/55` (`2.95s`), `exp_lut 256/256`, `run_phase4.py` (`28/28` hex, `20/20` random), `tb_axis_wrapper_sv 2/2`, `demo` (`3,290` / `32,979` cyc), `cocotb 6/6` on **Icarus 14.0**, `cocotb 6/6` on **Verilator 5.052** (`INT8_MIN`/`INT8_MAX` C++ bug **gone**, `0` `WIDTHTRUNC`, `0` `UNOPTFLAT`), `sv2v` equivalence **`10/10` TB cases & `28/28` hex (`0` mismatches)**, **Yosys `0.64+26` Sky130** (`764,597` cells, `8,397,343.72 um2`, `0` latches, `0` `$mem`). OpenSTA remains **`N`** (pre-layout unbuffered timing invalid); OpenLane PnR remains **`N`**.
+ 
