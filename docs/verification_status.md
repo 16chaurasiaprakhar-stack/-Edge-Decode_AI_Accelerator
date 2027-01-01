@@ -1,10 +1,10 @@
-# EdgeDecode Pre-Phase-5 Verification Status & Audit Ledger 
+# EdgeDecode Pre-Phase-5 Verification Status & Audit Ledger
 
 This document records the SystemVerilog DMA backpressure timing audit, live `cocotb` execution results across all six testbenches, and the end-to-end Phases 1–4 verification ledger prior to Phase 5 Linux/ASIC handoff.
 
 ---
 
-## 1. SystemVerilog DMA Backpressure Timing Audit
+## 1. SystemVerilog DMA Backpressure Timing Audit 
 
 Audited `tb/sv/tb_attention_top_sv.sv` (`103-143`), `tb/sv/tb_random_sv.sv` (`108-148`), and `rtl/attention_top.sv` (`522, 605, 635, 1376, 1403`).
 
