@@ -150,3 +150,4 @@ Open `results/synthesis_report.txt`:
 Every claim in this project is backed by a specific tool in `docs/verification_status.md` and `README.md`:
 - **Verified Live (`Y`):** `pytest` (`55/55`), `iverilog 12.0` (`0` errors/`0` warnings, `6/6` `cocotb`, `7/7` native SV), `Vivado 2025.2 xvlog -sv` (`0` errors/`0` warnings), `Vivado 2025.2` OOC synthesis (`WNS = +2.351 ns`, `0` latches).
 - **Not Run on Windows (Historical Early Snapshot — see `docs/verification_status.md` for `2026-12-31` Linux updates):** In this early Windows snapshot, Yosys `proc_dff`, Verilator (`SIM=verilator`), and OpenLane Sky130 (`130 nm`) PnR were marked `N`. Post-bugfix Linux runs later verified Yosys (w/ caveats) and Verilator (`6/6`), while valid OpenSTA timing and OpenLane PnR remain **`N`**.
+ 
