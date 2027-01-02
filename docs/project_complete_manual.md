@@ -143,11 +143,10 @@ Open `results/synthesis_report.txt`:
 - **FPGA (Yes):** `attention_top.sv` is fully synthesizable SystemVerilog and already closes timing at `40 MHz` on an **Artix-7 `xc7a100tcsg324-1`** (e.g., Digilent Nexys A7-100T or Arty A7-100T). To run live on an FPGA board, you wrap `attention_top` with an AXI/DMA bridge to a host CPU (like MicroBlaze or Zynq ARM) that feeds `Q, K, V` tiles and reads back `O`.
 - **ASIC / Sky130 (Linux Flow Status):** For an ASIC tape-out flow (OpenLane Sky130), the RTL targets a Linux environment with Yosys, Verilator, OpenSTA, and OpenLane. Subsequent `2026-12-31` Linux runs verified Yosys Sky130 synthesis (with caveats), `sv2v` equivalence, and `cocotb` `SIM=verilator` (`6/6`), while valid buffered OpenSTA timing and OpenLane RTL-to-GDSII remain unexecuted (`N`). See [`verification_status.md`](verification_status.md) for the authoritative ledger.
 
----
+--- 
 
 ## 5. Honest Verification Ledger
 
 Every claim in this project is backed by a specific tool in `docs/verification_status.md` and `README.md`:
 - **Verified Live (`Y`):** `pytest` (`55/55`), `iverilog 12.0` (`0` errors/`0` warnings, `6/6` `cocotb`, `7/7` native SV), `Vivado 2025.2 xvlog -sv` (`0` errors/`0` warnings), `Vivado 2025.2` OOC synthesis (`WNS = +2.351 ns`, `0` latches).
-- **Not Run on Windows (Historical Early Snapshot — see `docs/verification_status.md` for `2026-12-31` Linux updates):** In this early Windows snapshot, Yosys `proc_dff`, Verilator (`SIM=verilator`), and OpenLane Sky130 (`130 nm`) PnR were marked `N`. Post-bugfix Linux runs later verified Yosys (w/ caveats) and Verilator (`6/6`), while valid OpenSTA timing and OpenLane PnR remain **`N`**.
- 
+- **Not Run on Windows (Historical Early Snapshot — see `docs/verification_status.md` for `2026-12-31` Linux updates):** In this early Windows snapshot, Yosys `proc_dff`, Verilator (`SIM=verilator`), and OpenLane Sky130 (`130 nm`) PnR were marked `N`. Post-bugfix Linux runs later verified Yosys (w/ caveats) and Verilator (`6/6`), while valid OpenSTA timing and OpenLane PnR remain **`N`**. 
