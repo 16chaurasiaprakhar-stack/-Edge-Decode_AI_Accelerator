@@ -2,7 +2,7 @@
 
 > **Historical note:** This document preserves an early post-Phase-5 summary (prior to the `requant`/`softmax` pipeline iterations and the `2026-12-31` RTL bug-fix pass). For the authoritative, current project metrics, architecture, and verification ledger, see [`../README.md`](../README.md), [`../COMPLETE_STUDY.md`](../COMPLETE_STUDY.md), [`verification_status.md`](verification_status.md), and [`../results/synthesis_report.txt`](../results/synthesis_report.txt).
 
-## 1. What EdgeDecode Is
+## 1. What EdgeDecode Is 
 
 **EdgeDecode** is an **INT8 tiled online-Softmax self-attention hardware accelerator** designed for **on-device LLM decoding** on resource-constrained edge devices (wearables, smart glasses, earbuds, and small robotics).
 
@@ -55,7 +55,7 @@ EdgeDecode attacks the **memory wall** by keeping intermediate attention scores 
   2. **Vivado `xvlog -sv` catches (missed by Icarus):** Vivado flagged a forward declaration (`v_rd_data_active`) and a relative-path `$readmemh` failure for `exp_lut.hex`. **Fix:** Reordered declarations and replaced `$readmemh` with a synthesizable `case`-statement ROM in `softmax_unit.sv` (later backed by `scripts/sync_exp_lut.py` as a single source of truth).
   3. **Cycle count reconciliation:** `decode_step` took ~3,273–3,287 cycles vs. the idealized Phase 2 formula; reconciled into serial divider cost, two-pass `PV` execution, and DMA backpressure.
 - **Verification:** `iverilog -g2012 -Wall` (`0` errors/`0` warnings) and `Vivado 2025.2 xvlog -sv` (`0` errors/`0` warnings).
-
+ 
 ### Phase 4: Verification Suite (Native SV + Cocotb)
 - **What it is:** Automated bit-exact verification against the Python golden model across corner cases and randomized seeds.
 - **What was built:**
